@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        .container {
+            width: 360px;
+            margin: 60px auto;
+            padding: 25px;
+            background: #020617;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, .5);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid #334155;
+            color: #fff;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: #94a3b8;
+            pointer-events: none;
+            transition: .3s;
+            background: #020617;
+            padding: 0 5px;
+        }
+
+        .form-group input:focus+label,
+        .form-group input:not(:placeholder-shown)+label {
+            top: -6px;
+            font-size: 10px;
+            color: #38bdf8;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #22c55e;
+            border: none;
+            border-radius: 5px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #4ade80;
+            cursor: not-allowed;
+        }
+
+        #msg {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #000;
+            border-top: 3px solid transparent;
+            border-radius: 50%;
+            margin: 0 auto;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Info System</h2>
+
+        <form id="studentForm">
+            <div class="form-group">
+                <input type="text" id="name" placeholder=" " required>
+                <label>Full Name</label>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" placeholder=" " required>
+                <label>Email</label>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="mobile" placeholder=" " required>
+                <label>Mobile</label>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="course" placeholder=" " required>
+                <label>Course</label>
+            </div>
+
+            <button type="submit" id="submitBtn">
+                <span id="btnText">Submit</span>
+                <div class="loader" id="loader"></div>
+            </button>
+        </form>
+
+        <div id="msg"></div>
+    </div>
+    <script>
+        const scriptURL = "https://script.google.com/macros/s/AKfycbxr1Vx-q567GQY1wIfrY5VJoyYujnjgpLovqZP4_udH42LJZ7qBLjlvtSR1Kshlxu6t/exec";
+
+        const form = document.getElementById("studentForm");
+        const msg = document.getElementById("msg");
+        const submitBtn = document.getElementById("submitBtn");
+        const btnText = document.getElementById("btnText");
+        const loader = document.getElementById("loader");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            btnText.style.display = "none";
+            loader.style.display = "block";
+            submitBtn.disabled = true;
+            msg.innerText = "";
+
+            const data = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                mobile: document.getElementById("mobile").value,
+                course: document.getElementById("course").value
+            };
+
+            fetch(scriptURL, {
+                method: "POST",
+                mode: "no-cors",   // 🔥 MOST IMPORTANT
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(data)
+            })
+                .then(() => {
+                    msg.innerText = "✅ Form submitted successfully. PDF created.";
+                    form.reset();
+                })
+                .catch(() => {
+                    msg.innerText = "❌ Server Error";
+                })
+                .finally(() => {
+                    btnText.style.display = "block";
+                    loader.style.display = "none";
+                    submitBtn.disabled = false;
+                });
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>
